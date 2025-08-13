@@ -1,0 +1,45 @@
+# Python bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environment
+venv/
+env/
+
+# Django stuff
+*.log
+*.pot
+*.pyc
+*.sqlite3
+db.sqlite3
+media/
+
+# If you are using PostgreSQL local dump files
+*.sql
+
+# Django Migrations except __init__.py
+**/migrations/*
+!**/migrations/__init__.py
+
+# Environment variables
+.env
+*.env
+
+# VSCode settings
+.vscode/
+
+# IDE files
+*.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Mac and Linux system files
+.DS_Store
+Thumbs.db
+
+# Static and build files
+staticfiles/
+static/
+build/
+dist/
