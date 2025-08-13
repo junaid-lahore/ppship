@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courses - Ppship</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../static/css/styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <div class="brand-icon me-2">
+                    <i class="bi bi-book-fill text-white"></i>
+                </div>
+                <div>
+                    <div class="brand-name">Ppship</div>
+                    <div class="brand-tagline">Stack up your future with modern skills</div>
+                </div>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link fw-medium" href="{% url 'index' %}">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-medium" href="{% url 'courses' %}">Courses</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-medium" href="{% url 'about' %}">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-medium" href="{% url 'contact' %}">Contact</a>
+                    </li>
+                </ul>
+                
+                <div class="d-flex align-items-center">
+                    <a href="dashboard.html" class="btn btn-ghost me-2">
+                        <i class="bi bi-grid-3x3-gap me-1"></i>
+                        Dashboard
+                    </a>
+                    <a href="{% url 'login' %}" class="btn btn-outline-jamuni me-2">Login</a>
+                    <a href="{% url 'signup' %}l" class="btn btn-jamuni">Sign Up</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <section class="py-5 bg-jamuni text-white">
+        <div class="container">
+            <div class="text-center">
+                <h1 class="display-4 fw-bold mb-4">Explore Our Courses</h1>
+                <p class="lead mb-5">Master in-demand skills with our comprehensive course catalog. From programming to AI, security to language preparation.</p>
+                
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="text-center">
+                            <div class="h2 fw-bold">9+</div>
+                            <div class="text-white-50">Expert Courses</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="text-center">
+                            <div class="h2 fw-bold">50K+</div>
+                            <div class="text-white-50">Active Students</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="text-center">
+                            <div class="h2 fw-bold">95%</div>
+                            <div class="text-white-50">Success Rate</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search and Filter Section -->
+    <section class="py-4 bg-white border-bottom">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="bi bi-search"></i>
+                        </span>
+                        <input type="text" id="courseSearch" class="form-control" placeholder="Search courses...">
+                    </div>
+                </div>
+                <div class="col-md-6 mt-3 mt-md-0">
+                    <div class="d-flex flex-wrap gap-2 justify-content-md-end">
+                        <button class="btn btn-jamuni category-filter active" data-category="all">All</button>
+                        <button class="btn btn-outline-jamuni category-filter" data-category="programming">Programming</button>
+                        <button class="btn btn-outline-jamuni category-filter" data-category="ai-ml">AI/ML</button>
+                        <button class="btn btn-outline-jamuni category-filter" data-category="security">Security</button>
+                        <button class="btn btn-outline-jamuni category-filter" data-category="language">Language</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Grid -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row g-4" id="coursesGrid">
+                <!-- Python Programming -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="course-card card h-100 border-0 shadow-sm" data-category="programming">
+                        <div class="position-relative">
+                            <img src="https://images.unsplash.com/photo-1526379095098-d400fd0bf935?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="Python Programming">
+                            <span class="badge bg-success position-absolute top-0 start-0 m-3">Beginner</span>
+                            <span class="badge bg-jamuni position-absolute top-0 start-0 mt-5 ms-3">Programming</span>
+                            <div class="rating-badge position-absolute top-0 end-0 m-3">
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <span class="text-dark fw-medium">4.9</span>
+                            </div>
+                        </div>
+                        <div class="card-body p-4">
+                            <h5 class="card-title fw-bold text-jamuni mb-2">Python Programming</h5>
+                            <p class="card-text text-muted mb-3">Master Python from basics to advanced concepts. Learn data structures, OOP, and build real-world projects.</p>
+                            
+                            <div class="course-meta d-flex justify-content-between text-muted small mb-3">
+                                <span><i class="bi bi-clock me-1"></i>8 weeks</span>
+                                <span><i class="bi bi-people me-1"></i>15,420</span>
+                            </div>
+                            
+                            <div class="course-features mb-3">
+                                <span class="badge bg-jamuni-light text-jamuni me-1 mb-1">Python Fundamentals</span>
+                                <span class="badge bg-jamuni-light text-jamuni me-1 mb-1">Data Structures</span>
+                                <span class="badge bg-jamuni-light text-jamuni me-1 mb-1">OOP</span>
+                            </div>
+                            
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="h4 fw-bold text-jamuni mb-0">$199</span>
+                                <a href="#" class="btn btn-jamuni">
+                                    Enroll Now
+                                    <i class="bi bi-arrow-right ms-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Full Stack Web Development -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="course-card card h-100 border-0 shadow-sm" data-category="programming">
+                        <div class="position-relative">
+                            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="Full Stack Web Development">
+                            <span class="badge bg-info position-absolute top-0 start-0 m-3">Intermediate</span>
+                            <span class="badge bg-jamuni position-absolute top-0 start-0 mt-5 ms-3">Programming</span>
+                            <div class="rating-badge position-absolute top-0 end-0 m-3">
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <span class="text-dark fw-medium">4.8</span>
+                            </div>
+                        </div>
+                        <div class="card-body p-4">
+                            <h5 class="card-title fw-bold text-jamuni mb-2">Full Stack Web Development</h5>
+                            <p class="card-text text-muted mb-3">Build complete web applications using React, Node.js, and modern databases. From frontend to backend.</p>
+                            
+                            <div class="course-meta d-flex justify-content-between text-muted small mb-3">
+                                <span><i class="bi bi-clock me-1"></i>16 weeks</span>
+                                <span><i class="bi bi-people me-1"></i>12,890</span>
+                            </div>
+                            
+                            <div class="course-features mb-3">
+                                <span class="badge bg-jamuni-light text-jamuni me-1 mb-1">React & Node.js</span>
+                                <span class="badge bg-jamuni-light text-jamuni me-1 mb-1">Database Design</span>
+                                <span class="badge bg-jamuni-light text-jamuni me-1 mb-1">API Development</span>
+                            </div>
+                            
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="h4 fw-bold text-jamuni mb-0">$399</span>
+                                <a href="#" class="btn btn-jamuni">
+                                    Enroll Now
+                                    <i class="bi bi-arrow-right ms-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DevOps Engineering -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="course-card card h-100 border-0 shadow-sm" data-category="programming">
+                        <div class="position-relative">
+                            <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="DevOps Engineering">
+                            <span class="badge bg-warning position-absolute top-0 start-0 m-3">Advanced</span>
+                            <span class="badge bg-jamuni position-absolute top-0 start-0 mt-5 ms-3">Programming</span>
+                            <div class="rating-badge position-absolute top-0 end-0 m-3">
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <span class="text-dark fw-medium">4.7</span>
+                            </div>
+                        </div>
+                        <div class="card-body p-4">
+                            <h5 class="card-title fw-bold text-jamuni mb-2">DevOps Engineering</h5>
+                            <p class="card-text text-muted mb-3">Learn containerization, CI/CD, cloud platforms, and infrastructure automation with modern DevOps tools.</p>
+                            
+                            <div class="course-meta d-flex justify-content-between text-muted small mb-3">
+                                <span><i class="bi bi-clock me-1"></i>12 weeks</span>
+                                <span><i class="bi bi-people me-1"></i>8,760</span>
+                            </div>
+                            
+                            <div class="course-features mb-3">
+                                <span class="badge bg-jamuni-light text-jamuni me-1 mb-1">Docker & Kubernetes</span>
+                                <span class="badge bg-jamuni-light text-jamuni me-1 mb-1">CI/CD Pipelines</span>
+                                <span class="badge bg-jamuni-light text-jamuni me-1 mb-1">AWS/Azure</span>
+                            </div>
+                            
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="h4 fw-bold text-jamuni mb-0">$349</span>
+                                <a href="#" class="btn btn-jamuni">
+                                    Enroll Now
+                                    <i class="bi bi-arrow-right ms-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cyber Security -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="course-card card h-100 border-0 shadow-sm" data-category="security">
+                        <div class="position-relative">
+                            <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="Cyber Security">
+                            <span class="badge bg-info position-absolute top-0 start-0 m-3">Intermediate</span>
+                            <span class="badge bg-danger position-absolute top-0 start-0 mt-5 ms-3">Security</span>
+                            <div class="rating-badge position-absolute top-0 end-0 m-3">
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <span class="text-dark fw-medium">4.8</span>
+                            </div>
+                        </div>
+                        <div class="card-body p-4">
+                            <h5 class="card-title fw-bold text-jamuni mb-2">Cyber Security</h5>
+                            <p class="card-text text-muted mb-3">Protect systems and data with comprehensive cybersecurity training. Learn ethical hacking and defense strategies.</p>
+                            
+                            <div class="course-meta d-flex justify-content-between text-muted small mb-3">
+                                <span><i class="bi bi-clock me-1"></i>14 weeks</span>
+                                <span><i class="bi bi-people me-1"></i>9,840</span>
+                            </div>
+                            
+                            <div class="course-features mb-3">
+                                <span class="badge bg-jamuni-light text-jamuni me-1 mb-1">Ethical Hacking</span>
+                                <span class="badge bg-jamuni-light text-jamuni me-1 mb-1">Network Security</span>
+                                <span class="badge bg-jamuni-light text-jamuni me-1 mb-1">Cryptography</span>
+                            </div>
+                            
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="h4 fw-bold text-jamuni mb-0">$299</span>
+                                <a href="#" class="btn btn-jamuni">
+                                    Enroll Now
+                                    <i class="bi bi-arrow-right ms-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Machine Learning -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="course-card card h-100 border-0 shadow-sm" data-category="ai-ml">
+                        <div class="position-relative">
+                            <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="Machine Learning">
+                            <span class="badge bg-warning position-absolute top-0 start-0 m-3">Advanced</span>
+                            <span class="badge bg-primary position-absolute top-0 start-0 mt-5 ms-3">AI/ML</span>
+                            <div class="rating-badge position-absolute top-0 end-0 m-3">
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <span class="text-dark fw-medium">4.9</span>
+                            </div>
+                        </div>
+                        <div class="card-body p-4">
+                            <h5 class="card-title fw-bold text-jamuni mb-2">Machine Learning</h5>
+                            <p class="card-text text-muted mb-3">Dive deep into ML algorithms, statistical modeling, and predictive analytics using Python and popular libraries.</p>
+                            
+                            <div class="course-meta d-flex justify-content-between text-muted small mb-3">
+                                <span><i class="bi bi-clock me-1"></i>16 weeks</span>
+                                <span><i class="bi bi-people me-1"></i>11,250</span>
+                            </div>
+                            
+                            <div class="course-features mb-3">
+                                <span class="badge bg-jamuni-light text-jamuni me-1 mb-1">Supervised Learning</span>
+                                <span class="badge bg-jamuni-light text-jamuni me-1 mb-1">Neural Networks</span>
+                                <span class="badge bg-jamuni-light text-jamuni me-1 mb-1">Model Deployment</span>
+                            </div>
+                            
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="h4 fw-bold text-jamuni mb-0">$449</span>
+                                <a href="#" class="btn btn-jamuni">
+                                    Enroll Now
+                                    <i class="bi bi-arrow-right ms-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Deep Learning -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="course-card card h-100 border-0 shadow-sm" data-category="ai-ml">
+                        <div class="position-relative">
+                            <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="Deep Learning">
+                            <span class="badge bg-danger position-absolute top-0 start-0 m-3">Expert</span>
+                            <span class="badge bg-primary position-absolute top-0 start-0 mt-5 ms-3">AI/ML</span>
+                            <div class="rating-badge position-absolute top-0 end-0 m-3">
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <span class="text-dark fw-medium">4.8</span>
+                            </div>
+                        </div>
+                        <div class="card-body p-4">
+                            <h5 class="card-title fw-bold text-jamuni mb-2">Deep Learning</h5>
+                            <p class="card-text text-muted mb-3">Master neural networks, CNNs, RNNs, and transformers. Build AI applications with TensorFlow and PyTorch.</p>
+                            
+                            <div class="course-meta d-flex justify-content-between text-muted small mb-3">
+                                <span><i class="bi bi-clock me-1"></i>18 weeks</span>
+                                <span><i class="bi bi-people me-1"></i>7,890</span>
+                            </div>
+                            
+                            <div class="course-features mb-3">
+                                <span class="badge bg-jamuni-light text-jamuni me-1 mb-1">Neural Networks</span>
+                                <span class="badge bg-jamuni-light text-jamuni me-1 mb-1">CNN & RNN</span>
+                                <span class="badge bg-jamuni-light text-jamuni me-1 mb-1">Transformers</span>
+                            </div>
+                            
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="h4 fw-bold text-jamuni mb-0">$499</span>
+                                <a href="#" class="btn btn-jamuni">
+                                    Enroll Now
+                                    <i class="bi bi-arrow-right ms-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Computer Vision -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="course-card card h-100 border-0 shadow-sm" data-category="ai-ml">
+                        <div class="position-relative">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="Computer Vision">
+                            <span class="badge bg-warning position-absolute top-0 start-0 m-3">Advanced</span>
+                            <span class="badge bg-primary position-absolute top-0 start-0 mt-5 ms-3">AI/ML</span>
+                            <div class="rating-badge position-absolute top-0 end-0 m-3">
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <span class="text-dark fw-medium">4.7</span>
+                            </div>
+                        </div>
+                        <div class="card-body p-4">
+                            <h5 class="card-title fw-bold text-jamuni mb-2">Computer Vision</h5>
+                            <p class="card-text text-muted mb-3">Process and analyze visual data using OpenCV, deep learning, and advanced image processing techniques.</p>
+                            
+                            <div class="course-meta d-flex justify-content-between text-muted small mb-3">
+                                <span><i class="bi bi-clock me-1"></i>14 weeks</span>
+                                <span><i class="bi bi-people me-1"></i>6,540</span>
+                            </div>
+                            
+                            <div class="course-features mb-3">
+                                <span class="badge bg-jamuni-light text-jamuni me-1 mb-1">OpenCV</span>
+                                <span class="badge bg-jamuni-light text-jamuni me-1 mb-1">Image Processing</span>
+                                <span class="badge bg-jamuni-light text-jamuni me-1 mb-1">Object Detection</span>
+                            </div>
+                            
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="h4 fw-bold text-jamuni mb-0">$379</span>
+                                <a href="#" class="btn btn-jamuni">
+                                    Enroll Now
+                                    <i class="bi bi-arrow-right ms-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Drone Programming -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="course-card card h-100 border-0 shadow-sm" data-category="programming">
+                        <div class="position-relative">
+                            <img src="https://images.unsplash.com/photo-1473968512647-3e447244af8f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="Drone Programming">
+                            <span class="badge bg-info position-absolute top-0 start-0 m-3">Intermediate</span>
+                            <span class="badge bg-jamuni position-absolute top-0 start-0 mt-5 ms-3">Programming</span>
+                            <div class="rating-badge position-absolute top-0 end-0 m-3">
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <span class="text-dark fw-medium">4.6</span>
+                            </div>
+                        </div>
+                        <div class="card-body p-4">
+                            <h5 class="card-title fw-bold text-jamuni mb-2">Drone Programming</h5>
+                            <p class="card-text text-muted mb-3">Program autonomous drones using Python and specialized frameworks. Learn flight control and mission planning.</p>
+                            
+                            <div class="course-meta d-flex justify-content-between text-muted small mb-3">
+                                <span><i class="bi bi-clock me-1"></i>10 weeks</span>
+                                <span><i class="bi bi-people me-1"></i>4,320</span>
+                            </div>
+                            
+                            <div class="course-features mb-3">
+                                <span class="badge bg-jamuni-light text-jamuni me-1 mb-1">Flight Control</span>
+                                <span class="badge bg-jamuni-light text-jamuni me-1 mb-1">Autonomous Navigation</span>
+                                <span class="badge bg-jamuni-light text-jamuni me-1 mb-1">Mission Planning</span>
+                            </div>
+                            
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="h4 fw-bold text-jamuni mb-0">$329</span>
+                                <a href="#" class="btn btn-jamuni">
+                                    Enroll Now
+                                    <i class="bi bi-arrow-right ms-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- IELTS Preparation -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="course-card card h-100 border-0 shadow-sm" data-category="language">
+                        <div class="position-relative">
+                            <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="IELTS Preparation">
+                            <span class="badge bg-secondary position-absolute top-0 start-0 m-3">All Levels</span>
+                            <span class="badge bg-success position-absolute top-0 start-0 mt-5 ms-3">Language</span>
+                            <div class="rating-badge position-absolute top-0 end-0 m-3">
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <span class="text-dark fw-medium">4.9</span>
+                            </div>
+                        </div>
+                        <div class="card-body p-4">
+                            <h5 class="card-title fw-bold text-jamuni mb-2">IELTS Preparation</h5>
+                            <p class="card-text text-muted mb-3">Comprehensive IELTS preparation course covering all four skills: Reading, Writing, Listening, and Speaking.</p>
+                            
+                            <div class="course-meta d-flex justify-content-between text-muted small mb-3">
+                                <span><i class="bi bi-clock me-1"></i>8 weeks</span>
+                                <span><i class="bi bi-people me-1"></i>18,750</span>
+                            </div>
+                            
+                            <div class="course-features mb-3">
+                                <span class="badge bg-jamuni-light text-jamuni me-1 mb-1">Reading Skills</span>
+                                <span class="badge bg-jamuni-light text-jamuni me-1 mb-1">Writing Tasks</span>
+                                <span class="badge bg-jamuni-light text-jamuni me-1 mb-1">Speaking Confidence</span>
+                            </div>
+                            
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="h4 fw-bold text-jamuni mb-0">$149</span>
+                                <a href="#" class="btn btn-jamuni">
+                                    Enroll Now
+                                    <i class="bi bi-arrow-right ms-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- No Results Message -->
+            <div id="noResults" class="text-center py-5" style="display: none;">
+                <div class="mb-4">
+                    <i class="bi bi-search display-1 text-muted"></i>
+                </div>
+                <h3 class="text-muted">No courses found</h3>
+                <p class="text-muted">Try adjusting your search or filter criteria</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-5 bg-jamuni text-white">
+        <div class="container text-center">
+            <h2 class="display-5 fw-bold mb-4">Ready to Start Learning?</h2>
+            <p class="lead mb-5">Join thousands of students who have already transformed their careers with our expert-led courses.</p>
+            
+            <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center">
+                <a href="signup.html" class="btn btn-skyblue btn-lg px-4 py-3">
+                    Browse All Courses
+                </a>
+                <a href="contact.html" class="btn btn-outline-light btn-lg px-4 py-3">
+                    Contact Us
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-jamuni-dark text-white py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <a class="navbar-brand d-flex align-items-center mb-4" href="index.html">
+                        <div class="brand-icon me-2">
+                            <i class="bi bi-book-fill text-white"></i>
+                        </div>
+                        <div>
+                            <div class="brand-name text-white">Ppship</div>
+                            <div class="brand-tagline text-white-50">Stack up your future with modern skills</div>
+                        </div>
+                    </a>
+                    <p class="text-white-50">Empowering learners worldwide with cutting-edge courses and practical skills for the modern digital economy.</p>
+                </div>
+                
+                <div class="col-lg-2 col-md-4">
+                    <h5 class="fw-bold mb-3">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-white-50 text-decoration-none">Home</a></li>
+                        <li><a href="courses.html" class="text-white-50 text-decoration-none">Courses</a></li>
+                        <li><a href="about.html" class="text-white-50 text-decoration-none">About Us</a></li>
+                        <li><a href="contact.html" class="text-white-50 text-decoration-none">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-2 col-md-4">
+                    <h5 class="fw-bold mb-3">Account</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="login.html" class="text-white-50 text-decoration-none">Login</a></li>
+                        <li><a href="signup.html" class="text-white-50 text-decoration-none">Sign Up</a></li>
+                        <li><a href="dashboard.html" class="text-white-50 text-decoration-none">Dashboard</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-2 col-md-4">
+                    <h5 class="fw-bold mb-3">Support</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white-50 text-decoration-none">Help Center</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none">Terms of Service</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <hr class="my-4 border-white-50">
+            <div class="text-center">
+                <p class="text-white-50 mb-0">© 2024 Ppship. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JavaScript -->
+    <script src="static/js/script.js"></script>
+</body>
+</html>

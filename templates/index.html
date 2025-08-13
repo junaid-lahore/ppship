@@ -1,0 +1,497 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ppship - Stack up your future with modern skills</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+     <link rel="stylesheet" href="../static/css/styles.css">
+{% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="{% url 'index' %}">
+            <div class="brand-icon me-2">
+                <i class="bi bi-book-fill text-white"></i>
+            </div>
+            <div>
+                <div class="brand-name">Ppship</div>
+                <div class="brand-tagline">Stack up your future with modern skills</div>
+            </div>
+        </a>
+        
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        
+        <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link fw-medium" href="{% url 'index' %}">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-medium" href="{% url 'courses' %}">Courses</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-medium" href="{% url 'about' %}">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-medium" href="{% url 'contact' %}">Contact</a>
+                    </li>
+                </ul>
+            
+            <div class="d-flex align-items-center">
+                <a href='#' class="btn btn-ghost me-2">
+                    <i class="bi bi-grid-3x3-gap me-1"></i>
+                    Dashboard
+                </a>
+                <a href="{% url 'login' %}" class="btn btn-outline-jamuni me-2">Login</a>
+                <a href="{% url 'signup' %}" class="btn btn-jamuni">Sign Up</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-background"></div>
+        <div class="hero-overlay"></div>
+        <div class="container position-relative">
+            <div class="row justify-content-center text-center text-white">
+                <div class="col-lg-10">
+                    <div class="mb-4">
+                        <span class="badge bg-skyblue px-3 py-2 mb-4">
+                            <i class="bi bi-rocket me-2"></i>New Courses Available Now
+                        </span>
+                    </div>
+                    <h1 class="display-3 fw-bold mb-4">
+                        Stack up your future with 
+                        <span class="text-skyblue">modern skills</span>
+                    </h1>
+                    <p class="lead mb-5">
+                        Master in-demand technologies with expert-led courses designed to accelerate your career in tech
+                    </p>
+                    
+                    <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center mb-5">
+                        <a href="courses.html" class="btn btn-skyblue btn-lg px-4 py-3">
+                            Explore Courses
+                            <i class="bi bi-arrow-right ms-2"></i>
+                        </a>
+                        <button class="btn btn-outline-light btn-lg px-4 py-3" onclick="scrollToSection('demo')">
+                            <i class="bi bi-play-circle me-2"></i>
+                            Watch Demo
+                        </button>
+                    </div>
+                    
+                    <!-- Professional Stats -->
+                <div class="row g-4 mt-5">
+                    <div class="col-6 col-lg-3">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="bi bi-people-fill"></i>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-number" data-target="50000">0</div>
+                                <div class="stat-plus">+</div>
+                                <div class="stat-label">Students Enrolled</div>
+                                <div class="stat-subtitle">Active Learners Worldwide</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="bi bi-briefcase-fill"></i>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-number" data-target="95">0</div>
+                                <div class="stat-plus">%</div>
+                                <div class="stat-label">Job Placement Rate</div>
+                                <div class="stat-subtitle">Successful Career Transitions</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="bi bi-building-fill"></i>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-number" data-target="500">0</div>
+                                <div class="stat-plus">+</div>
+                                <div class="stat-label">Companies Hiring</div>
+                                <div class="stat-subtitle">Global Partner Network</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="bi bi-star-fill"></i>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-number" data-target="4.8">0</div>
+                                <div class="stat-plus">/5</div>
+                                <div class="stat-label">Average Rating</div>
+                                <div class="stat-subtitle">Student Satisfaction Score</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="scroll-indicator">
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold text-jamuni mb-4">Why Choose Ppship?</h2>
+                <p class="lead text-muted">We provide everything you need to succeed in your tech career journey</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="feature-card card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon bg-jamuni text-white mb-3">
+                                <i class="bi bi-code-slash"></i>
+                            </div>
+                            <h5 class="card-title fw-bold text-jamuni">Modern Development</h5>
+                            <p class="card-text text-muted">Learn the latest frameworks and tools used by top companies</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3">
+                    <div class="feature-card card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon bg-skyblue text-white mb-3">
+                                <i class="bi bi-people"></i>
+                            </div>
+                            <h5 class="card-title fw-bold text-jamuni">Expert Instructors</h5>
+                            <p class="card-text text-muted">Learn from industry professionals with real-world experience</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3">
+                    <div class="feature-card card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon bg-success text-white mb-3">
+                                <i class="bi bi-graph-up"></i>
+                            </div>
+                            <h5 class="card-title fw-bold text-jamuni">Career Growth</h5>
+                            <p class="card-text text-muted">Skills that lead to better opportunities and higher salaries</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3">
+                    <div class="feature-card card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon bg-warning text-white mb-3">
+                                <i class="bi bi-award"></i>
+                            </div>
+                            <h5 class="card-title fw-bold text-jamuni">Certifications</h5>
+                            <p class="card-text text-muted">Earn industry-recognized certificates upon completion</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Courses -->
+    <section class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold text-jamuni mb-4">Featured Courses</h2>
+                <p class="lead text-muted">Start your learning journey with our most popular courses</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="course-card card h-100 border-0 shadow-sm">
+                        <div class="position-relative">
+                            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="Full Stack Web Development">
+                            <span class="badge bg-jamuni position-absolute top-0 start-0 m-3">Beginner</span>
+                            <div class="rating-badge position-absolute top-0 end-0 m-3">
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <span class="text-dark fw-medium">4.8</span>
+                            </div>
+                        </div>
+                        <div class="card-body p-4">
+                            <h5 class="card-title fw-bold text-jamuni mb-2">Full Stack Web Development</h5>
+                            <p class="card-text text-muted mb-3">Master React, Node.js, and databases to build complete web applications</p>
+                            
+                            <div class="course-meta d-flex justify-content-between text-muted small mb-3">
+                                <span><i class="bi bi-clock me-1"></i>12 weeks</span>
+                                <span><i class="bi bi-people me-1"></i>2,459</span>
+                            </div>
+                            
+                            <div class="course-features mb-3">
+                                <span class="badge bg-jamuni-light text-jamuni me-1 mb-1">React & Node.js</span>
+                                <span class="badge bg-jamuni-light text-jamuni me-1 mb-1">Database Design</span>
+                                <span class="badge bg-jamuni-light text-jamuni me-1 mb-1">API Development</span>
+                            </div>
+                            
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="h4 fw-bold text-jamuni mb-0">$299</span>
+                                <a href="courses.html" class="btn btn-jamuni">
+                                    Enroll Now
+                                    <i class="bi bi-arrow-right ms-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="course-card card h-100 border-0 shadow-sm">
+                        <div class="position-relative">
+                            <img src="https://images.unsplash.com/photo-1558655146-d09347e92766?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="UI/UX Design Mastery">
+                            <span class="badge bg-info position-absolute top-0 start-0 m-3">Intermediate</span>
+                            <div class="rating-badge position-absolute top-0 end-0 m-3">
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <span class="text-dark fw-medium">4.9</span>
+                            </div>
+                        </div>
+                        <div class="card-body p-4">
+                            <h5 class="card-title fw-bold text-jamuni mb-2">UI/UX Design Mastery</h5>
+                            <p class="card-text text-muted mb-3">Create beautiful and user-friendly interfaces with modern design principles</p>
+                            
+                            <div class="course-meta d-flex justify-content-between text-muted small mb-3">
+                                <span><i class="bi bi-clock me-1"></i>8 weeks</span>
+                                <span><i class="bi bi-people me-1"></i>1,834</span>
+                            </div>
+                            
+                            <div class="course-features mb-3">
+                                <span class="badge bg-jamuni-light text-jamuni me-1 mb-1">Figma & Adobe XD</span>
+                                <span class="badge bg-jamuni-light text-jamuni me-1 mb-1">User Research</span>
+                                <span class="badge bg-jamuni-light text-jamuni me-1 mb-1">Prototyping</span>
+                            </div>
+                            
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="h4 fw-bold text-jamuni mb-0">$199</span>
+                                <a href="courses.html" class="btn btn-jamuni">
+                                    Enroll Now
+                                    <i class="bi bi-arrow-right ms-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="course-card card h-100 border-0 shadow-sm">
+                        <div class="position-relative">
+                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="Python Data Science">
+                            <span class="badge bg-warning position-absolute top-0 start-0 m-3">Advanced</span>
+                            <div class="rating-badge position-absolute top-0 end-0 m-3">
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <span class="text-dark fw-medium">4.7</span>
+                            </div>
+                        </div>
+                        <div class="card-body p-4">
+                            <h5 class="card-title fw-bold text-jamuni mb-2">Python Data Science</h5>
+                            <p class="card-text text-muted mb-3">Analyze data and build machine learning models with Python and popular libraries</p>
+                            
+                            <div class="course-meta d-flex justify-content-between text-muted small mb-3">
+                                <span><i class="bi bi-clock me-1"></i>16 weeks</span>
+                                <span><i class="bi bi-people me-1"></i>1,205</span>
+                            </div>
+                            
+                            <div class="course-features mb-3">
+                                <span class="badge bg-jamuni-light text-jamuni me-1 mb-1">Pandas & NumPy</span>
+                                <span class="badge bg-jamuni-light text-jamuni me-1 mb-1">Machine Learning</span>
+                                <span class="badge bg-jamuni-light text-jamuni me-1 mb-1">Data Visualization</span>
+                            </div>
+                            
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="h4 fw-bold text-jamuni mb-0">$349</span>
+                                <a href="courses.html" class="btn btn-jamuni">
+                                    Enroll Now
+                                    <i class="bi bi-arrow-right ms-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-5">
+                <a href="courses.html" class="btn btn-outline-jamuni btn-lg">
+                    View All Courses
+                    <i class="bi bi-arrow-right ms-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-5 bg-jamuni-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold text-jamuni mb-4">Happy Students</h2>
+                <p class="lead text-muted">Hear from our graduates who have transformed their careers</p>
+            </div>
+            
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div id="testimonialCarousel" class="carousel slide" data-bs-ride="carousel">
+                        <div class="carousel-inner">
+                            <div class="carousel-item active">
+                                <div class="card border-0 shadow-lg">
+                                    <div class="card-body text-center p-5">
+                                        <div class="mb-3">
+                                            <i class="bi bi-star-fill text-warning"></i>
+                                            <i class="bi bi-star-fill text-warning"></i>
+                                            <i class="bi bi-star-fill text-warning"></i>
+                                            <i class="bi bi-star-fill text-warning"></i>
+                                            <i class="bi bi-star-fill text-warning"></i>
+                                        </div>
+                                        <blockquote class="blockquote mb-4">
+                                            <p class="lead">"SkillStacker transformed my career! The courses are incredibly practical and the instructors are top-notch. I went from beginner to landing my dream job in just 6 months."</p>
+                                        </blockquote>
+                                        <div class="d-flex align-items-center justify-content-center">
+                                            <img src="https://images.unsplash.com/photo-1494790108755-2616b612b765?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" class="rounded-circle me-3" width="64" height="64" alt="Sarah Johnson">
+                                            <div class="text-start">
+                                                <div class="fw-bold text-jamuni">Sarah Johnson</div>
+                                                <div class="text-muted">Frontend Developer at Google</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="carousel-item">
+                                <div class="card border-0 shadow-lg">
+                                    <div class="card-body text-center p-5">
+                                        <div class="mb-3">
+                                            <i class="bi bi-star-fill text-warning"></i>
+                                            <i class="bi bi-star-fill text-warning"></i>
+                                            <i class="bi bi-star-fill text-warning"></i>
+                                            <i class="bi bi-star-fill text-warning"></i>
+                                            <i class="bi bi-star-fill text-warning"></i>
+                                        </div>
+                                        <blockquote class="blockquote mb-4">
+                                            <p class="lead">"The UI/UX course was exactly what I needed. The hands-on projects and feedback from real designers helped me build a portfolio that got me hired at Microsoft."</p>
+                                        </blockquote>
+                                        <div class="d-flex align-items-center justify-content-center">
+                                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" class="rounded-circle me-3" width="64" height="64" alt="Michael Chen">
+                                            <div class="text-start">
+                                                <div class="fw-bold text-jamuni">Michael Chen</div>
+                                                <div class="text-muted">UX Designer at Microsoft</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="carousel-indicators">
+                            <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="0" class="active"></button>
+                            <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="1"></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-5 bg-jamuni text-white">
+        <div class="container text-center">
+            <h2 class="display-5 fw-bold mb-4">Ready to Start Your Learning Journey?</h2>
+            <p class="lead mb-5">Join thousands of students who have already transformed their careers with SkillStacker</p>
+            
+            <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center">
+                <a href="signup.html" class="btn btn-skyblue btn-lg px-4 py-3">
+                    Get Started Free
+                    <i class="bi bi-lightning ms-2"></i>
+                </a>
+                <a href="contact.html" class="btn btn-outline-light btn-lg px-4 py-3">
+                    Contact Us
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-jamuni-dark text-white py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <a class="navbar-brand d-flex align-items-center mb-4" href="index.html">
+                        <div class="brand-icon me-2">
+                            <i class="bi bi-book-fill text-white"></i>
+                        </div>
+                        <div>
+                            <div class="brand-name text-white">Ppship</div>
+                            <div class="brand-tagline text-white-50">Stack up your future with modern skills</div>
+                        </div>
+                    </a>
+                    <p class="text-white-50">Empowering learners worldwide with cutting-edge courses and practical skills for the modern digital economy.</p>
+                </div>
+                
+                <div class="col-lg-2 col-md-4">
+                    <h5 class="fw-bold mb-3">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-white-50 text-decoration-none">Home</a></li>
+                        <li><a href="courses.html" class="text-white-50 text-decoration-none">Courses</a></li>
+                        <li><a href="about.html" class="text-white-50 text-decoration-none">About Us</a></li>
+                        <li><a href="contact.html" class="text-white-50 text-decoration-none">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-2 col-md-4">
+                    <h5 class="fw-bold mb-3">Account</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="login.html" class="text-white-50 text-decoration-none">Login</a></li>
+                        <li><a href="signup.html" class="text-white-50 text-decoration-none">Sign Up</a></li>
+                        <li><a href="dashboard.html" class="text-white-50 text-decoration-none">Dashboard</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-2 col-md-4">
+                    <h5 class="fw-bold mb-3">Support</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white-50 text-decoration-none">Help Center</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none">Terms of Service</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <hr class="my-4 border-white-50">
+            <div class="text-center">
+                <p class="text-white-50 mb-0">© 2024 Ppship. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JavaScript -->
+    <script src="static/js/script.js"></script>
+    <!-- For JS -->
+    <script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>

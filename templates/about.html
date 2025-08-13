@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>About Us - Ppship</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Custom CSS (adjust path if about.html is not in templates/) -->
+  <link rel="stylesheet" href="../static/css/styles.css">
+
+  <style>
+    /* Local theme styles (keeps page independent if custom CSS missing) */
+    :root{
+      --jamuni: #6f42c1;
+      --jamuni-dark: #59309a;
+      --sky: #0ea5e9;
+    }
+    body { background:#f7f8fb; color:#222; }
+    .brand-icon { background:var(--jamuni); padding:10px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; }
+    .brand-name { font-weight:700; font-size:1.25rem; }
+    .hero { background: linear-gradient(90deg, rgba(111,66,193,0.08), rgba(14,165,233,0.04)); padding:4rem 0; }
+    .feature-card { border-radius:12px; transition:transform .18s ease, box-shadow .18s ease; }
+    .feature-card:hover{ transform:translateY(-6px); box-shadow:0 12px 30px rgba(18,18,18,0.08); }
+    .bg-jamuni { background:var(--jamuni); color:#fff; }
+    .btn-jamuni { background:var(--jamuni); color:#fff; border:none; }
+    .badge-jamuni { background: rgba(111,66,193,0.12); color:var(--jamuni); border-radius:8px; padding:.35rem .6rem; font-weight:600; }
+    .team-photo { width:84px; height:84px; object-fit:cover; border-radius:12px; }
+    .contact-card { border-radius:12px; }
+    footer { background: #151426; color: #cfcfe6; }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR (adjust ../ if about.html is in root) -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="../index.html">
+        <div class="brand-icon me-2"><i class="bi bi-book-fill text-white"></i></div>
+        <div>
+          <div class="brand-name">Ppship</div>
+          <div class="small text-muted">Stack up your future</div>
+        </div>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav mx-auto">
+          <li class="nav-item"><a class="nav-link" href="{% url 'index' %}">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'courses' %}">Courses</a></li>
+          <li class="nav-item"><a class="nav-link active" href="{% url 'about' %}">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'contact' %}">Contact</a></li>
+        </ul>
+        <div class="d-flex">
+          <a href="{% url 'login' %}" class="btn btn-outline-secondary me-2">Login</a>
+          <a href="{% url 'signup' %}" class="btn btn-jamuni">Sign Up</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="row align-items-center gy-4">
+        <div class="col-lg-7">
+          <h1 class="display-6 fw-bold mb-3">About Ppship — humara mission</h1>
+          <p class="lead text-muted mb-4">
+            Ppship bana hai taake students aur professionals ko modern tech skills sikha kar unki careers accelerate kar sakein.
+            Hum practical projects, industry mentors, aur career support dete hain — seedha kaam wala training.
+          </p>
+
+          <div class="d-flex gap-3 flex-wrap">
+            <span class="badge badge-jamuni">Expert Mentors</span>
+            <span class="badge badge-jamuni">Hands-on Projects</span>
+            <span class="badge badge-jamuni">Career Support</span>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="card p-4 contact-card shadow-sm">
+            <div class="d-flex align-items-center mb-3">
+              <div class="me-3">
+                <i class="bi bi-people-fill fs-2 text-jamuni"></i>
+              </div>
+              <div>
+                <h5 class="mb-0">Join thousands of learners</h5>
+                <small class="text-muted">Practical courses, real outcomes</small>
+              </div>
+            </div>
+            <p class="mb-3 text-muted">Want a campus tour or more info? Fill the short form below and we'll contact you.</p>
+            <!-- small inline form (validated by JS below) -->
+            <form id="heroContactForm" class="row g-2" novalidate>
+              <div class="col-12">
+                <input type="text" id="heroName" class="form-control" placeholder="Your name" required>
+                <div class="invalid-feedback">Please enter your name.</div>
+              </div>
+              <div class="col-12">
+                <input type="email" id="heroEmail" class="form-control" placeholder="Email address" required>
+                <div class="invalid-feedback">Enter a valid email.</div>
+              </div>
+              <div class="col-12 d-grid">
+                <button class="btn btn-jamuni" type="submit">Request Info</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="py-5">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="fw-bold text-jamuni mb-2">What we offer</h2>
+        <p class="text-muted">Courses designed to deliver real-world skills employers need.</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <div class="feature-card card h-100 p-4 border-0 shadow-sm">
+            <div class="d-flex align-items-start gap-3">
+              <div class="fs-3 text-jamuni"><i class="bi bi-code-slash"></i></div>
+              <div>
+                <h5 class="fw-bold mb-1">Practical Projects</h5>
+                <p class="text-muted small mb-0">Build real apps and features that you can showcase in your portfolio.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="feature-card card h-100 p-4 border-0 shadow-sm">
+            <div class="d-flex align-items-start gap-3">
+              <div class="fs-3 text-jamuni"><i class="bi bi-person-badge"></i></div>
+              <div>
+                <h5 class="fw-bold mb-1">Expert Mentors</h5>
+                <p class="text-muted small mb-0">Industry professionals guide you through best practices and interviews.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="feature-card card h-100 p-4 border-0 shadow-sm">
+            <div class="d-flex align-items-start gap-3">
+              <div class="fs-3 text-jamuni"><i class="bi bi-briefcase-fill"></i></div>
+              <div>
+                <h5 class="fw-bold mb-1">Career Support</h5>
+                <p class="text-muted small mb-0">Resume help, interview practice, and hiring partner access.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="py-5 bg-light">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h3 class="fw-bold text-jamuni">Meet the Team</h3>
+        <p class="text-muted">Small, focused team with big industry experience.</p>
+      </div>
+
+      <div class="row g-4 justify-content-center">
+        <div class="col-6 col-md-4 col-lg-3 text-center">
+          <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=300&auto=format&fit=crop" class="team-photo mb-3" alt="Team member">
+          <h6 class="mb-0">Aisha Khan</h6>
+          <small class="text-muted">Head of Curriculum</small>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-3 text-center">
+          <img src="https://images.unsplash.com/photo-1545996124-1b8f9e7c7f6f?q=80&w=300&auto=format&fit=crop" class="team-photo mb-3" alt="Team member">
+          <h6 class="mb-0">Bilal Ahmed</h6>
+          <small class="text-muted">Lead Instructor</small>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-3 text-center">
+          <img src="https://images.unsplash.com/photo-1546456073-6712f79251bb?q=80&w=300&auto=format&fit=crop" class="team-photo mb-3" alt="Team member">
+          <h6 class="mb-0">Sara Malik</h6>
+          <small class="text-muted">Career Coach</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ + Small Contact Form (with vanilla JS validation) -->
+  <section class="py-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-7">
+          <h4 class="fw-bold text-jamuni mb-3">Frequently Asked Questions</h4>
+          <div class="accordion" id="faq">
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="faq1">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1">
+                  What is the course format?
+                </button>
+              </h2>
+              <div id="collapse1" class="accordion-collapse collapse" data-bs-parent="#faq">
+                <div class="accordion-body text-muted">
+                  Our courses combine video lectures, weekly projects and mentor reviews — designed to be practical and job-oriented.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="faq2">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse2">
+                  Do you offer certificates?
+                </button>
+              </h2>
+              <div id="collapse2" class="accordion-collapse collapse" data-bs-parent="#faq">
+                <div class="accordion-body text-muted">
+                  Yes — on course completion you get an industry-recognized certificate and a portfolio-ready project.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="card p-4 contact-card shadow-sm">
+            <h5 class="mb-3">Ask us anything</h5>
+            <form id="aboutContactForm" novalidate>
+              <div class="mb-3">
+                <label class="form-label small">Name</label>
+                <input type="text" id="cname" class="form-control" required>
+                <div class="invalid-feedback">Please enter your name.</div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label small">Email</label>
+                <input type="email" id="cemail" class="form-control" required>
+                <div class="invalid-feedback">Please enter a valid email.</div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label small">Question</label>
+                <textarea id="cmsg" class="form-control" rows="4" required></textarea>
+                <div class="invalid-feedback">Please add your question.</div>
+              </div>
+              <div class="d-grid">
+                <button type="submit" class="btn btn-jamuni">Send Question</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="py-5">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-6">
+          <h5 class="text-white fw-bold">Ppship</h5>
+          <p class="text-muted small">Practical tech courses for job-ready skills.</p>
+        </div>
+        <div class="col-md-6 text-md-end">
+          <small class="text-muted">© <span id="year"></span> Ppship. All rights reserved.</small>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Vanilla JS: form validation + small UX -->
+  <script>
+    // Set year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Hero contact form validation (short)
+    document.getElementById('heroContactForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const name = document.getElementById('heroName');
+      const email = document.getElementById('heroEmail');
+      let valid = true;
+
+      if (!name.value.trim()) { name.classList.add('is-invalid'); valid = false; } else { name.classList.remove('is-invalid'); }
+      if (!/^\S+@\S+\.\S+$/.test(email.value)) { email.classList.add('is-invalid'); valid = false; } else { email.classList.remove('is-invalid'); }
+
+      if (!valid) return;
+      // Simulate submit
+      alert('Thanks! We will contact you soon.');
+      this.reset();
+    });
+
+    // About page contact form validation
+    document.getElementById('aboutContactForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const name = document.getElementById('cname');
+      const email = document.getElementById('cemail');
+      const msg  = document.getElementById('cmsg');
+      let ok = true;
+
+      if (!name.value.trim()) { name.classList.add('is-invalid'); ok = false; } else { name.classList.remove('is-invalid'); }
+      if (!/^\S+@\S+\.\S+$/.test(email.value)) { email.classList.add('is-invalid'); ok = false; } else { email.classList.remove('is-invalid'); }
+      if (!msg.value.trim() || msg.value.trim().length < 10) { msg.classList.add('is-invalid'); ok = false; } else { msg.classList.remove('is-invalid'); }
+
+      if (!ok) return;
+      // Normally send to server — here demo success
+      alert('Message sent — we will reply on your email.');
+      this.reset();
+    });
+
+    // Small UX: remove invalid class on input
+    document.addEventListener('input', function(e){
+      if (e.target.classList && e.target.classList.contains('is-invalid')) {
+        e.target.classList.remove('is-invalid');
+      }
+    });
+  </script>
+
+</body>
+</html>
