@@ -30,7 +30,7 @@ SECRET_KEY = config('SECRET_KEY')
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['zafeerppship.remmic.com','127.0.0.1','localhost']
 
 
 # Application definition
@@ -152,6 +152,7 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
 STATIC_URL = '/static/'
+STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 
 # Agar aap chahein to additional static directories bhi bata sakte hain, for example:
 STATICFILES_DIRS = [BASE_DIR / 'static']
